@@ -167,6 +167,11 @@
     // Focal point drifts slightly up while zooming so the end frame sits between both eyes.
     const shift = { x: 0, y: -0.018 * H };
 
+    // Final push-in ends with the eye about 9% of frame width (reference end framing),
+    // whatever the window aspect: on a wide laptop the portrait starts smaller, so it needs a deeper zoom.
+    const IRIS_FRAC = 0.034; // iris diameter as a fraction of the square source image
+    const ZMAX = opts.zmax || clamp((0.105 * W) / (IRIS_FRAC * dispW), 1.8, 8);
+
     const photoBase = document.createElement('canvas');
     photoBase.width = W;
     photoBase.height = H;
@@ -245,7 +250,7 @@
 
     function zoomAt(t) {
       const p = clamp01((t - TM.dissolveEnd) / (TM.dur - TM.dissolveEnd));
-      return Math.pow(TM.zmax, Math.pow(p, TM.zpow));
+      return Math.pow(ZMAX, Math.pow(p, TM.zpow));
     }
 
     function render(t) {
@@ -292,7 +297,7 @@
         ctx.globalAlpha = 1;
       } else {
         const z = zoomAt(t);
-        const k = (z - 1) / (TM.zmax - 1);
+        const k = (z - 1) / (ZMAX - 1);
         const ax = f.x + shift.x * k * z;
         const ay = f.y + shift.y * k * z;
         ctx.save();
