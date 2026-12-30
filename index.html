@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>Digit Portrait</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <button id="replay" title="Replay" aria-label="Replay">&#8635;</button>
+    <script src="digit-portrait.js"></script>
+    <script>
+      (function () {
+        const canvas = document.getElementById('stage');
+        const replay = document.getElementById('replay');
+
+        function fit() {
+          canvas.width = Math.max(2, window.innerWidth);
+          canvas.height = Math.max(2, window.innerHeight);
+        }
+        fit();
+
+        const params = new URLSearchParams(location.search);
+        const stillAt = params.has('t') ? Number(params.get('t')) : null;
+        let dp = null;
+        let raf = 0;
+
+        function play() {
+          replay.classList.remove('show');
+          const start = performance.now();
+          cancelAnimationFrame(raf);
+          const tick = (now) => {
+            const t = (now - start) / 1000;
+            if (t >= dp.DURATION) {
+              dp.render(dp.DURATION);
+              replay.classList.add('show');
+              return;
+            }
+            dp.render(t);
+            raf = requestAnimationFrame(tick);
+          };
+          raf = requestAnimationFrame(tick);
+        }
+
+        async function boot() {
+          dp = await window.DigitPortrait.create(canvas, { imgUrl: 'assets/dp.jpg' });
+          window.seek = (t) => dp.render(t);
+          window.DURATION = dp.DURATION;
+          dp.render(stillAt !== null ? stillAt : 0);
+          requestAnimationFrame(() => {
+            window.READY = true;
+          });
+          const headless = navigator.webdriver === true;
+          if (!headless && stillAt === null) play();
+          if (!headless) replay.addEventListener('click', play);
+        }
+
+        let resizeTimer = 0;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(async () => {
+            fit();
+            dp = await window.DigitPortrait.create(canvas, { imgUrl: 'assets/dp.jpg' });
+            window.seek = (t) => dp.render(t);
+            dp.render(stillAt !== null ? stillAt : 0);
+          }, 250);
+        });
+
+        boot();
+      })();
+    </script>
+  </body>
+</html>

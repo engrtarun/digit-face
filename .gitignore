@@ -1,0 +1,6 @@
+# rendered outputs (video/audio stay local)
+out/
+# downloaded reference files
+reference/
+node_modules/
+*.log

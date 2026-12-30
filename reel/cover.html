@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>digit-face cover</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #000;
+        overflow: hidden;
+      }
+      #shot {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        filter: contrast(1.07) saturate(1.06);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="shot"></canvas>
+    <script>
+      window.SCENE_COVER = true;
+    </script>
+    <script src="../digit-portrait.js"></script>
+    <script src="scene.js"></script>
+  </body>
+</html>
