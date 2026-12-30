@@ -13,6 +13,17 @@ This repo reproduces the page for a different portrait, and also includes the de
 
 Inspired by the reel idea by [@written.ascii](https://www.instagram.com/reel/DhdEl22slA_/) ("When math meets art"). All code, page and scene renderer here were written from scratch by reverse-engineering the look frame by frame.
 
+## Links
+
+- **Showcase:** https://engrtarun.github.io/digit-face/
+- **Live page:** https://engrtarun.github.io/digit-face/live/
+- **Render v1 (video):** https://engrtarun.github.io/digit-face/media/reel_v1.mp4
+- **Original reel (reference, hosted):** https://engrtarun.github.io/digit-face/media/ref_reel.mp4
+- **Original reel on Instagram:** https://www.instagram.com/reel/DhdEl22slA_/
+- **Portrait photo (YT channel DP, hosted):** https://engrtarun.github.io/digit-face/media/dp.jpg
+- **Photo source channel:** https://www.youtube.com/@Loquacious_11
+- **Release v0.0.1:** https://github.com/engrtarun/digit-face/releases/tag/v0.0.1
+
 ## What happens in the reel (timeline)
 
 | Reel time | Beat |
