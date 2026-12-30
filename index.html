@@ -27,15 +27,16 @@
         let dp = null;
         let raf = 0;
 
+        let playing = false;
         function play() {
-          replay.classList.remove('show');
+          playing = true;
           const start = performance.now();
           cancelAnimationFrame(raf);
           const tick = (now) => {
             const t = (now - start) / 1000;
             if (t >= dp.DURATION) {
               dp.render(dp.DURATION);
-              replay.classList.add('show');
+              playing = false;
               return;
             }
             dp.render(t);
@@ -54,7 +55,11 @@
           });
           const headless = navigator.webdriver === true;
           if (!headless && stillAt === null) play();
-          if (!headless) replay.addEventListener('click', play);
+          // Clean screen while filming: click anywhere (or press any key) to replay.
+          if (!headless) {
+            canvas.addEventListener('click', () => { if (!playing) play(); });
+            window.addEventListener('keydown', () => { if (!playing) play(); });
+          }
         }
 
         let resizeTimer = 0;

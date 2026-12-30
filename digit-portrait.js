@@ -35,7 +35,7 @@
     holdEnd: 1.80,
     dissolveEnd: 2.55,
     dur: 21.68,
-    zmax: 4.05,
+    zmax: 2.45,
     zpow: 1.55,
   };
 
@@ -135,16 +135,17 @@
       for (let x = 0; x < SW; x++) {
         const i = (y * SW + x) * 4;
         let l = (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
-        l = clamp01((l - 0.5) * 1.22 + 0.5);
+        l = clamp01((l - 0.5) * 1.4 + 0.47);
         l = Math.pow(l, 1.02);
         const dx = (x - mx) / rx;
         const dy = (y - my) / ry;
         const d = Math.sqrt(dx * dx + dy * dy);
         const mask = 0.008 + 0.992 * Math.pow(1 - smoothstep(0.26, 0.84, d), 1.45);
         const v = l * mask;
-        const r = clamp01(v * 1.15 + 0.022);
-        const g = clamp01(v * 1.0 + 0.016);
-        const b = clamp01(v * 0.9 + 0.01);
+        // Warm-neutral film gray, not orange sepia: less "filter", more matte print.
+        const r = clamp01(v * 1.1 + 0.014);
+        const g = clamp01(v * 1.0 + 0.011);
+        const b = clamp01(v * 0.93 + 0.008);
         px[i] = r * 255;
         px[i + 1] = g * 255;
         px[i + 2] = b * 255;
@@ -163,8 +164,8 @@
     // Eye midpoint of this portrait, in source pixels (x, y as fractions of 1010).
     const EYE = { x: 0.466 * SW, y: 0.405 * SH };
     const f = { x: drawX0 + EYE.x * q, y: drawY0 + EYE.y * q };
-    // Focal point drifts slightly left/up while zooming, to sit like the reference end frame.
-    const shift = { x: -0.045 * W, y: 0.014 * H };
+    // Focal point drifts slightly up while zooming so the end frame sits between both eyes.
+    const shift = { x: 0, y: -0.018 * H };
 
     const photoBase = document.createElement('canvas');
     photoBase.width = W;
@@ -240,7 +241,7 @@
 
     const vig = makeVignette(W, H);
     const grainTiles = makeGrainTiles();
-    const GRAIN = opts.grain === undefined ? 0.26 : opts.grain;
+    const GRAIN = opts.grain === undefined ? 0.42 : opts.grain;
 
     function zoomAt(t) {
       const p = clamp01((t - TM.dissolveEnd) / (TM.dur - TM.dissolveEnd));
