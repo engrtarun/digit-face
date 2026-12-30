@@ -162,15 +162,15 @@
     const drawX0 = (W - dispW) / 2;
     const drawY0 = (H - dispH) / 2;
     // Eye midpoint of this portrait, in source pixels (x, y as fractions of 1010).
-    const EYE = { x: 0.466 * SW, y: 0.405 * SH };
+    const EYE = { x: 0.463 * SW, y: 0.396 * SH };
     const f = { x: drawX0 + EYE.x * q, y: drawY0 + EYE.y * q };
-    // Focal point drifts slightly up while zooming so the end frame sits between both eyes.
-    const shift = { x: 0, y: -0.018 * H };
 
-    // Final push-in ends with the eye about 9% of frame width (reference end framing),
+    // Final push-in ends with the eye about 10% of frame width (reference end framing),
     // whatever the window aspect: on a wide laptop the portrait starts smaller, so it needs a deeper zoom.
     const IRIS_FRAC = 0.034; // iris diameter as a fraction of the square source image
     const ZMAX = opts.zmax || clamp((0.105 * W) / (IRIS_FRAC * dispW), 1.8, 8);
+    // Drift so that at full zoom the midpoint between both eyes lands exactly on screen centre.
+    const shift = { x: (W * 0.5 - f.x) / ZMAX, y: (H * 0.5 - f.y) / ZMAX };
 
     const photoBase = document.createElement('canvas');
     photoBase.width = W;

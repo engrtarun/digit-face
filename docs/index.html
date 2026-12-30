@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digit Portrait — reel, live page, source video</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #0a0908;
+        color: #ebe3d4;
+        font: 16px/1.55 Georgia, "Times New Roman", serif;
+      }
+      main { max-width: 1080px; margin: 0 auto; padding: 40px 20px 64px; }
+      h1 { font-size: clamp(30px, 5vw, 52px); font-weight: 400; margin: 0 0 8px; }
+      p.lede { color: #b9ad99; max-width: 62ch; margin: 0 0 26px; }
+      a { color: #f3ead8; }
+      .cta {
+        display: inline-block;
+        padding: 12px 22px;
+        border: 1px solid #f3ead8;
+        border-radius: 999px;
+        text-decoration: none;
+        margin: 0 10px 28px 0;
+      }
+      .cta:hover { background: #f3ead8; color: #0a0908; }
+      .grid { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+      .card { flex: 1 1 260px; min-width: 240px; }
+      .card h2 { font-size: 20px; font-weight: 400; margin: 0 0 4px; }
+      .card small { display: block; color: #9b8f7c; margin-bottom: 12px; }
+      video, img { width: 100%; border-radius: 14px; display: block; background: #000; }
+      .portrait { max-width: 360px; }
+      .links { margin-top: 34px; }
+      .links li { margin-bottom: 6px; }
+      footer { margin-top: 46px; color: #7f7464; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Digit Portrait</h1>
+      <p class="lede">
+        A photo turned into digits, dissolving into a grainy film portrait, then a slow push-in
+        to the eyes. Inspired by <a href="https://www.instagram.com/reel/DhdEl22slA_/">@written.ascii's reel</a>
+        &mdash; &ldquo;When math meets art&rdquo;.
+      </p>
+      <a class="cta" href="./live/">Open the live page</a>
+      <a class="cta" href="https://github.com/engrtarun/digit-face">Source on GitHub</a>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Our render (v1)</h2>
+          <small>1080x1920 &middot; 30 fps &middot; 23.1 s &middot; original reel audio</small>
+          <video src="./media/reel_v1.mp4" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="card">
+          <h2>Original reel (reference)</h2>
+          <small>@written.ascii &middot; downloaded from Instagram</small>
+          <video src="./media/ref_reel.mp4" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="card portrait">
+          <h2>Photo used (YT channel DP)</h2>
+          <small>@Loquacious_11 &middot; 1010 x 1010</small>
+          <img src="./media/dp.jpg" alt="YouTube channel profile photo used for the portrait" />
+        </div>
+      </div>
+
+      <ul class="links">
+        <li>Original reel: <a href="https://www.instagram.com/reel/DhdEl22slA_/">instagram.com/reel/DhdEl22slA_</a></li>
+        <li>Hosted original video: <a href="./media/ref_reel.mp4">/media/ref_reel.mp4</a></li>
+        <li>Photo source channel: <a href="https://www.youtube.com/@Loquacious_11">youtube.com/@Loquacious_11</a></li>
+        <li>Hosted DP photo: <a href="./media/dp.jpg">/media/dp.jpg</a></li>
+        <li>Hosted render: <a href="./media/reel_v1.mp4">/media/reel_v1.mp4</a></li>
+      </ul>
+
+      <footer>Built with plain HTML canvas and Node. No frameworks.</footer>
+    </main>
+  </body>
+</html>
